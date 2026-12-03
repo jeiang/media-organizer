@@ -84,7 +84,7 @@ in {
       apiKeyFile = mkOption {
         type = types.nullOr types.str;
         default = null;
-        description = "File holding the qBittorrent API key, read through a systemd credential.";
+        description = "File holding the qBittorrent API key, read through a systemd credential; null sends none, for a Web UI that trusts loopback clients.";
       };
 
       tag = mkOption {
@@ -128,10 +128,6 @@ in {
         assertion = lib.all under ([cfg.moviesDir cfg.tvDir cfg.downloadsDir] ++ lib.optional (cfg.importDir != null) cfg.importDir);
         message = "services.media-organizer: every library root must be inside mediaDir (${cfg.mediaDir}).";
       }
-      {
-        assertion = cfg.qbittorrent.url == null || cfg.qbittorrent.apiKeyFile != null;
-        message = "services.media-organizer: qbittorrent.url needs qbittorrent.apiKeyFile.";
-      }
     ];
 
     users.users = lib.mkIf (cfg.user == "media-organizer") {
@@ -170,12 +166,14 @@ in {
           ++ lib.optionals (cfg.qbittorrent.url != null) [
             "-qbittorrent-url"
             cfg.qbittorrent.url
+          ]
+          ++ lib.optionals (cfg.qbittorrent.apiKeyFile != null) [
             "-qbittorrent-key-file"
             "%d/qbittorrent-api-key"
           ]
           ++ lib.optionals (cfg.tmdbTokenFile != null) ["-tmdb-token-file" "%d/tmdb-token"]);
         LoadCredential =
-          lib.optional (cfg.qbittorrent.url != null) "qbittorrent-api-key:${cfg.qbittorrent.apiKeyFile}"
+          lib.optional (cfg.qbittorrent.apiKeyFile != null) "qbittorrent-api-key:${cfg.qbittorrent.apiKeyFile}"
           ++ lib.optional (cfg.tmdbTokenFile != null) "tmdb-token:${cfg.tmdbTokenFile}";
         User = cfg.user;
         Group = cfg.group;

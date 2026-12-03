@@ -1,4 +1,4 @@
-// Package qbit is a small qBittorrent Web API client authenticated with an API key.
+// Package qbit is a small qBittorrent Web API client, authenticated with an API key when one is configured.
 package qbit
 
 import (
@@ -71,7 +71,7 @@ func (e *Error) Error() string {
 	case e.Err != nil:
 		return "qBittorrent unreachable: " + e.Err.Error()
 	case e.Status == http.StatusUnauthorized || e.Status == http.StatusForbidden:
-		return "qBittorrent refused the API key"
+		return "qBittorrent refused access"
 	}
 	return fmt.Sprintf("qBittorrent %s answered %d", e.Path, e.Status)
 }

@@ -44,9 +44,10 @@ nix develop
 go run . -movies ~/media/movies -tv ~/media/tv -import ~/media/import
 ```
 
-`go run . -h` lists every flag. qBittorrent integration needs `-qbittorrent-url`,
-`-qbittorrent-key-file` (a Web UI API key), and `-downloads` (qBittorrent's save
-path, on the same filesystem as the library so hardlinks work).
+`go run . -h` lists every flag. qBittorrent integration needs `-qbittorrent-url` and
+`-downloads` (qBittorrent's save path, on the same filesystem as the library so
+hardlinks work). `-qbittorrent-key-file` sends a Web UI API key, which only an
+authenticating Web UI needs.
 
 ## NixOS
 
@@ -62,7 +63,6 @@ path, on the same filesystem as the library so hardlinks work).
     mediaDir = "/var/lib/media"; # holds movies/, tv/, downloads/, import/
     qbittorrent = {
       url = "http://127.0.0.1:8081";
-      apiKeyFile = "/var/lib/qbittorrent/api-key";
     };
     tmdbTokenFile = "/run/secrets/tmdb-token";
   };
