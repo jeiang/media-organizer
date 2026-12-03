@@ -52,7 +52,7 @@ func run() error {
 		downloads    = flag.String("downloads", "", "qBittorrent download directory, on the same filesystem as the library")
 		importDir    = flag.String("import", "", "folder whose entries are moved into the library")
 		qbitURL      = flag.String("qbittorrent-url", "", "qBittorrent Web UI URL; empty disables downloads and following")
-		qbitKeyFile  = flag.String("qbittorrent-key-file", "", "file holding the qBittorrent API key")
+		qbitKeyFile  = flag.String("qbittorrent-key-file", "", "file holding the qBittorrent API key; empty sends none")
 		tag          = flag.String("tag", "media", "qBittorrent tag that marks media torrents")
 		tmdbFile     = flag.String("tmdb-token-file", "", "file holding a TMDB read access token or API key; empty disables artwork")
 		eztvURL      = flag.String("eztv-url", "https://eztvx.to/api/get-torrents", "EZTV API endpoint")
