@@ -69,7 +69,7 @@
         <label for="imdb">IMDb ID</label>
         <p class="hint" id="imdb-hint">“tt” and 7 to 9 digits, from the show’s IMDb address.</p>
         <input id="imdb" name="imdb" value="{{.Form.IMDB}}" required pattern="(tt)?[0-9]{7,9}" autocomplete="off" aria-describedby="imdb-hint" data-error="imdb-error">
-        <p id="imdb-error" class="error-msg"><span role="img" aria-label="Error">✕</span> Enter an ID like tt0903747.</p>
+        <p id="imdb-error" class="error-msg">Enter an ID like tt0903747.</p>
       </div>
       <div class="field">
         <label for="pattern">Release pattern</label>
@@ -85,7 +85,7 @@
     </form>
 
     <div class="preview" aria-labelledby="preview-title">
-      <h3 id="preview-title" class="eyebrow">Live preview</h3>
+      <h3 id="preview-title">Preview</h3>
       <p class="sr-only" role="status" id="preview-status"></p>
       <div id="preview-body" data-summary="{{if and .Previewed (not .PreviewError) .Preview}}{{.Matches}} of {{len .Preview}} recent releases match{{end}}">
         {{if not .Previewed}}
@@ -122,7 +122,7 @@
           <p><strong>{{.Name}}</strong> <a class="muted small" href="https://www.imdb.com/title/tt{{.IMDB}}/" rel="noreferrer" target="_blank">tt{{.IMDB}}</a></p>
           <p class="small"><code>{{.Pattern}}</code>{{if .CaseSensitive}} <span class="muted">· case sensitive</span>{{end}}</p>
         </div>
-        <span class="badge" data-tone="{{if .Primed}}accent{{else}}honey{{end}}">{{if .Primed}}Watching{{else}}First check pending{{end}}</span>
+        {{if not .Primed}}<span class="muted small">First check pending</span>{{end}}
         <div class="row-actions">
           <form method="post" action="/following/{{.ID}}/check"><button class="button quiet"{{if not $.HasQbit}} disabled{{end}}>Check now</button></form>
           <form method="post" action="/following/{{.ID}}/unfollow" data-confirm="Stop following {{.Name}}?" data-confirm-detail="Releases already sent to qBittorrent stay there." data-confirm-label="Unfollow">

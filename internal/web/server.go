@@ -181,7 +181,8 @@ type libraryData struct {
 func (s *Server) library(w http.ResponseWriter, r *http.Request) {
 	entries, err := s.app.Catalogue(false)
 	if err != nil {
-		s.fail(w, r, http.StatusInternalServerError, "The library could not be read: "+err.Error())
+		s.log.Error("read library", "error", err)
+		s.fail(w, r, http.StatusInternalServerError, "The library could not be read.")
 		return
 	}
 	q := r.URL.Query()
@@ -392,7 +393,8 @@ func (s *Server) addTorrent(w http.ResponseWriter, r *http.Request) {
 			s.redirect(w, r, "/downloads", "warn", "Added "+m.Name+", but "+err.Error())
 			return
 		}
-		s.redirect(w, r, "/downloads", "error", "Not added: "+err.Error()+".")
+		s.log.Error("add torrent", "error", err)
+		s.redirect(w, r, "/downloads", "error", "The torrent could not be added. Check the link and try again.")
 		return
 	}
 	s.redirect(w, r, "/downloads", "ok", "Added "+m.Name+". It is filed on its own when it finishes, if its name is clear.")
