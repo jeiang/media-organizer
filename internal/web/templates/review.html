@@ -5,7 +5,7 @@
     <p class="crumb"><a href="/intake">{{template "i-back"}}Intake</a></p>
     <h1 class="release-title">{{.Item.Name}}</h1>
     <p class="badges">
-      <span class="badge" data-tone="{{if .Item.Torrent}}accent{{else}}honey{{end}}">{{if .Item.Torrent}}Download · hardlinked{{else}}Import · moved{{end}}</span>
+      <span class="badge" data-tone="{{if .Item.Torrent}}accent{{else}}honey{{end}}">{{if .Item.Torrent}}Download · original kept{{else}}Import · moved{{end}}</span>
       <span>{{bytes .Item.Size}}</span>
     </p>
   </div>
@@ -24,12 +24,12 @@
         <div class="field grow">
           <label for="title">Title</label>
           <input id="title" name="title" value="{{.Edit.Title}}" required autocomplete="off" data-error="title-error">
-          <p id="title-error" class="error-msg"><span role="img" aria-label="Error">✕</span> Enter a title.</p>
+          <p id="title-error" class="error-msg">Enter a title.</p>
         </div>
         <div class="field year">
           <label for="year">Year</label>
           <input id="year" name="year" value="{{.Edit.Year}}" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4" autocomplete="off" data-error="year-error">
-          <p id="year-error" class="error-msg"><span role="img" aria-label="Error">✕</span> Use four digits, like 2024.</p>
+          <p id="year-error" class="error-msg">Use four digits, like 2024.</p>
         </div>
       </div>
       <p class="movie-note muted small">The largest video is filed as the movie; smaller ones stay where they are.</p>
@@ -69,7 +69,7 @@
   </div>
 
   <footer class="review-actions">
-    <p class="stale-hint small">Update the preview to file with your changes.</p>
+    <p class="stale-hint small">Preview is out of date.</p>
     <button class="button" type="submit">{{template "i-refresh"}}Update preview</button>
     <button class="button primary" type="submit" formmethod="post" formaction="/intake/{{$id}}/file" data-file{{if .Error}} disabled{{end}}>
       File {{len .Ops}} {{if eq (len .Ops) 1}}file{{else}}files{{end}}

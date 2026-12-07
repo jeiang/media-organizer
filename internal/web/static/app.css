@@ -135,9 +135,7 @@
   body {
     min-block-size: 100dvh;
     overflow-x: clip;
-    background:
-      radial-gradient(80rem 40rem at 85% -10%, oklch(0.84 0.155 82 / 0.06), transparent 60%),
-      var(--bg);
+    background: var(--bg);
     color: var(--text);
     font-family: var(--font-ui);
     font-size: 1rem;
@@ -377,14 +375,6 @@
       inline-size: 18px;
       block-size: 18px;
     }
-  }
-
-  .eyebrow {
-    color: var(--text-3);
-    font-size: var(--t-2xs);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 }
 
@@ -904,8 +894,6 @@
     color: var(--text-2);
     font-size: var(--t-2xs);
     font-weight: 750;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     white-space: nowrap;
 
     .icon {
@@ -994,10 +982,7 @@
     display: grid;
     justify-items: center;
     gap: var(--s-3);
-    padding: var(--s-9) var(--s-5);
-    border: 1px dashed var(--line-2);
-    border-radius: var(--r-lg);
-    background: oklch(1 0 0 / 0.015);
+    padding: var(--s-7) 0;
     color: var(--text-2);
     text-align: center;
 
@@ -1030,7 +1015,7 @@
     padding: var(--s-5);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
-    background: linear-gradient(to bottom, oklch(1 0 0 / 0.025), transparent 40%), var(--bg-2);
+    background: var(--bg-2);
     min-inline-size: 0;
 
     > h2 + h2,
@@ -1229,7 +1214,7 @@
       inline-size: 4px;
       block-size: 4px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--text-3);
       content: "";
     }
   }
@@ -1510,8 +1495,6 @@
       color: var(--text-3);
       font-size: var(--t-xs);
       font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
     }
 
     .add-button {
@@ -1675,11 +1658,6 @@
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     background: var(--bg-2);
-    transition: border-color var(--dur-2);
-
-    &:hover {
-      border-color: var(--line-2);
-    }
 
     &[data-state="error"] {
       border-color: oklch(0.72 0.18 25 / 0.45);
@@ -1803,12 +1781,6 @@
     }
   }
 
-  :is(.receipts, .channels, .added, .releases) {
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    background: var(--bg-2);
-  }
-
   :is(.receipts, .channels, .added, .releases) > li {
     display: flex;
     flex-wrap: wrap;
@@ -1869,8 +1841,6 @@
       color: var(--text-3);
       font-size: var(--t-2xs);
       font-weight: 750;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
     }
 
     td {

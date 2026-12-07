@@ -18,7 +18,7 @@
     <article class="intake-card"{{if .Error}} data-state="error"{{end}}>
       <header>
         <p class="badges">
-          <span class="badge" data-tone="{{if .Item.Torrent}}accent{{else}}honey{{end}}">{{if .Item.Torrent}}Download{{else}}Import{{end}}</span>
+          <span>{{if .Item.Torrent}}Download{{else}}Import{{end}}</span>
           <span>{{bytes .Item.Size}}</span>
           <span>{{len .Item.Videos}} {{if eq (len .Item.Videos) 1}}video{{else}}videos{{end}}</span>
           {{with .Item.Subs}}<span>{{len .}} {{if eq (len .) 1}}subtitle{{else}}subtitles{{end}}</span>{{end}}
@@ -65,8 +65,8 @@
     {{range .Receipts}}
     <li{{if .UndoneAt}} data-undone{{end}}>
       <div class="receipt-text">
-        <p><strong>{{.Title}}</strong>{{with .Year}} <span class="muted">({{.}})</span>{{end}}{{if .Auto}} <span class="badge" data-tone="accent">{{template "i-bolt"}}Auto</span>{{end}}</p>
-        <p class="muted small">{{len .Placed}} {{if eq (len .Placed) 1}}file{{else}}files{{end}} · {{if .Torrent}}hardlinked{{else}}moved{{end}} · {{ago .Time}} · <span class="release-inline">{{.Name}}</span></p>
+        <p><strong>{{.Title}}</strong>{{with .Year}} <span class="muted">({{.}})</span>{{end}}{{if .Auto}} <span class="muted">Auto</span>{{end}}</p>
+        <p class="muted small">{{len .Placed}} {{if eq (len .Placed) 1}}file{{else}}files{{end}} · {{if .Torrent}}original kept{{else}}moved{{end}} · {{ago .Time}} · <span class="release-inline">{{.Name}}</span></p>
       </div>
       {{if .UndoneAt}}
       <span class="badge">Undone</span>

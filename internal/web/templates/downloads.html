@@ -16,7 +16,7 @@
       {{template "i-magnet"}}
       <input id="magnet" name="magnet" type="text" inputmode="url" placeholder="magnet:?xt=urn:btih:…" autocomplete="off" spellcheck="false" pattern="\s*[Mm][Aa][Gg][Nn][Ee][Tt]:\?.*" aria-describedby="magnet-error" data-error="magnet-error">
     </div>
-    <p id="magnet-error" class="error-msg"><span role="img" aria-label="Error">✕</span> A magnet link starts with “magnet:?”.</p>
+    <p id="magnet-error" class="error-msg">A magnet link starts with “magnet:?”.</p>
   </div>
   <p class="or" aria-hidden="true">or</p>
   <div class="field">
@@ -46,7 +46,7 @@
           <span class="badge" data-tone="{{.Tone}}">{{.Status}}</span>
           <span>{{bytes .Size}}</span>
           {{if lt .Progress 1.0}}{{if gt .DLSpeed 0}}<span>{{bytes .DLSpeed}}/s</span>{{end}}{{with eta .ETA}}<span>{{.}} left</span>{{end}}{{end}}
-          {{if .Approved}}{{if .Note}}<span class="note">Needs review: {{.Note}}</span>{{else}}<span class="auto">{{template "i-bolt"}}Files automatically</span>{{end}}{{end}}
+          {{if .Approved}}{{if .Note}}<span class="note">Needs review: {{.Note}}</span>{{else}}<span class="muted">Filed automatically</span>{{end}}{{end}}
         </p>
       </div>
       <div class="download-progress">
